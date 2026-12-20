@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+phase*/data/
+.DS_Store
+.Rhistory
