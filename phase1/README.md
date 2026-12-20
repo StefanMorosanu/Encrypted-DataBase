@@ -1,49 +1,50 @@
-# EncryptedDatabase - Phase 1
+# EncryptedDatabase - Faza 1
 
-Database and storage layout design.
+Prima faza a proiectului. Aici am facut baza de date si structura de foldere unde o sa fie salvate fisierele criptate si cheile.
 
-## Structure
+## Ce contine
 
-```
-phase1/
-    config.py        paths and constants
-    database.py      SQLite schema, connection and validation
-    storage.py       folder layout for encrypted files and keys
-    main.py          command line interface
-    test_phase1.py   unit tests
-```
+- `config.py` - caile si constantele folosite in proiect
+- `database.py` - creeaza baza de date SQLite si verifica daca schema e corecta
+- `storage.py` - creeaza folderele pentru fisiere si chei
+- `main.py` - programul principal cu comenzile
+- `test_phase1.py` - testele
 
-After `init`, the data folder looks like this:
+## Baza de date
+
+Am folosit SQLite, pentru ca vine deja cu Python. Are 3 tabele:
+
+- `keys` - informatii despre chei (id, algoritm, marime, unde e salvata cheia publica si cea privata)
+- `files` - informatii despre fisiere (nume, metoda de criptare, id-ul cheii, marime, hash)
+- `schema_info` - versiunea schemei
+
+## Structura folderelor
 
 ```
 data/
-    encrypted_database.db
-    logs/
-    storage/
-        files/<year>/<month>/<file_id>.enc
-        keys/public/<key_id>.pem
-        keys/private/<key_id>.pem
+  encrypted_database.db
+  storage/
+    files/<an>/<luna>/<id>.enc
+    keys/public/<key_id>.pem
+    keys/private/<key_id>.pem
 ```
 
-## Database schema
+## Cum se ruleaza
 
-`keys`: key_id, algorithm, key_size, public_key_path, private_key_path,
-fingerprint, created_at
-
-`files`: file_id, original_filename, stored_path, encryption_method,
-key_id (foreign key to keys), original_size, encrypted_size,
-original_sha256, encrypted_sha256, created_at
-
-`schema_info`: version, created_at
-
-## How to run
-
-Only the Python standard library is needed (Python 3.8+).
+Nu trebuie instalat nimic in plus, merge doar cu Python 3.
 
 ```
-cd phase1
-python3 main.py init     # create folders and database schema
-python3 main.py check    # validate connection, schema and storage
-python3 main.py info     # show tables and storage paths
-python3 -m unittest -v   # run the tests
+python3 main.py init
+python3 main.py check
+python3 main.py info
+```
+
+- `init` - creeaza baza de date si folderele
+- `check` - verifica daca merge conexiunea si daca schema e ok
+- `info` - afiseaza tabelele si caile
+
+## Teste
+
+```
+python3 -m unittest test_phase1 -v
 ```
